@@ -164,3 +164,7 @@ EXECUTE AS USER = 'usr_recepcionista';
 SELECT * FROM V_RECETA;
 REVERT;
 GO
+
+--Insertar desde aplicación cita con sus validaciones (Usuario Maria.Lopez)
+SELECT TOP 3 * FROM CITA ORDER BY folio_cita DESC;
+SELECT TOP 3 * FROM BITACORA_ESTATUS_CITA ORDER BY fecha_mov DESC;
