@@ -182,6 +182,8 @@ LEFT JOIN CITA ON CITA.num_empleado_doctor = DOCTOR.num_empleado AND CITA.estatu
 GROUP BY EMPLEADO.nombre, EMPLEADO.ap_paterno
 ORDER BY citas_atendidas DESC;
 
+--Comprobante de una cita (lo que ve la recepcionista)
+SELECT * FROM V_COMPROBANTE_CITA WHERE folio_cita = 28;
 --Insertar desde aplicación cita con sus validaciones (Usuario Maria.Lopez)
 SELECT TOP 3 * FROM CITA ORDER BY folio_cita DESC;
 SELECT TOP 3 * FROM BITACORA_ESTATUS_CITA ORDER BY fecha_mov DESC;
