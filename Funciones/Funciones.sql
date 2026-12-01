@@ -93,6 +93,36 @@ WHERE CITA.num_empleado_doctor = @num_doctor AND CITA.fecha_cita = @fecha
 );
 GO
 
+--5. Total que ha pagado un paciente en citas (usa la vista V_CITAS_PACIENTE)
+--Suma el costo de sus citas pagadas, atendidas o no acudio
+CREATE FUNCTION fn_TotalPagadoPaciente (@id_paciente INT)
+RETURNS DECIMAL(10,2)
+AS
+BEGIN
+DECLARE @total DECIMAL(10,2);
+SELECT @total = SUM(costo)
+FROM V_CITAS_PACIENTE
+WHERE id_paciente = @id_paciente
+AND estatus IN ('Pagada pendiente por atender', 'Atendida', 'No acudio');
+--Si no tiene citas pagadas, SUM da NULL: se regresa 0
+RETURN ISNULL(@total, 0);
+END
+GO
+
+--6. Medicamentos con menos piezas que el minimo indicado (usa la vista V_INVENTARIO)
+--Es una funcion de tabla: se usa en el FROM como si fuera una tabla
+CREATE FUNCTION fn_MedicamentosBajoMinimo (@minimo INT)
+RETURNS TABLE
+AS
+RETURN
+SELECT id_medicamento,
+nombre,
+presentacion,
+stock,
+estado_stock
+FROM V_INVENTARIO
+WHERE stock < @minimo;
+GO
 --Permisos: las funciones escalares necesitan EXECUTE y la de tabla SELECT
 GRANT EXECUTE ON fn_EdadPaciente TO rol_doctor, rol_recepcionista;
 GRANT EXECUTE ON fn_PorcentajeReembolso TO rol_paciente, rol_recepcionista;
