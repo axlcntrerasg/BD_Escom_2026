@@ -165,6 +165,23 @@ SELECT * FROM V_RECETA;
 REVERT;
 GO
 
+--Todas las citas de un doctor con su paciente
+SELECT CITA.folio_cita, CITA.fecha_cita, CITA.hora_cita, PACIENTE.nombre, PACIENTE.ap_paterno, CITA.estatus
+FROM CITA
+JOIN PACIENTE ON PACIENTE.id_paciente = CITA.id_paciente
+JOIN EMPLEADO ON EMPLEADO.num_empleado = CITA.num_empleado_doctor
+JOIN USUARIO ON USUARIO.id_usuario = EMPLEADO.id_usuario
+WHERE USUARIO.username = 'dr.guerrero'
+ORDER BY CITA.fecha_cita, CITA.hora_cita;
+
+--Cuantas citas ha atendido cada doctor
+SELECT EMPLEADO.nombre, EMPLEADO.ap_paterno, COUNT(CITA.folio_cita) AS citas_atendidas
+FROM EMPLEADO
+JOIN DOCTOR ON DOCTOR.num_empleado = EMPLEADO.num_empleado
+LEFT JOIN CITA ON CITA.num_empleado_doctor = DOCTOR.num_empleado AND CITA.estatus = 'Atendida'
+GROUP BY EMPLEADO.nombre, EMPLEADO.ap_paterno
+ORDER BY citas_atendidas DESC;
+
 --Insertar desde aplicación cita con sus validaciones (Usuario Maria.Lopez)
 SELECT TOP 3 * FROM CITA ORDER BY folio_cita DESC;
 SELECT TOP 3 * FROM BITACORA_ESTATUS_CITA ORDER BY fecha_mov DESC;
