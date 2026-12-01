@@ -1,7 +1,5 @@
 --Proyecto final Bases de Datos: SGBD Hospital
 --Script 03: vistas
---Las vistas no reciben parametros: la aplicacion filtra con WHERE
---Ejemplo: SELECT * FROM V_CITAS_PACIENTE WHERE id_paciente = 1 AND estatus = 'Atendida'
 
 USE HospitalDB;
 GO
@@ -52,7 +50,7 @@ JOIN CONSULTORIO co ON co.id_consultorio = c.id_consultorio
 LEFT JOIN CANCELACION ca ON ca.folio_cita = c.folio_cita AND ca.estado = 'Aprobada';
 GO
 
---Comprobante de cita con los datos que pide el PDF
+--Comprobante de cita 
 CREATE VIEW V_COMPROBANTE_CITA AS
 SELECT c.folio_cita,
 c.id_paciente,
@@ -145,7 +143,7 @@ JOIN CONSULTORIO co ON co.id_consultorio = c.id_consultorio
 LEFT JOIN RECETA r ON r.folio_cita = c.folio_cita;
 GO
 
---Receta con los datos que pide el PDF (los medicamentos estan en V_RECETA_MEDICAMENTOS)
+--Receta con los datos (los medicamentos estan en V_RECETA_MEDICAMENTOS)
 CREATE VIEW V_RECETA AS
 SELECT r.folio_receta,
 r.folio_cita,
