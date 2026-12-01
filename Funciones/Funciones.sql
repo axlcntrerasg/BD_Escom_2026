@@ -1,7 +1,5 @@
 --Proyecto final Bases de Datos: SGBD Hospital
 --Script 10: funciones
---Ejecutar despues del script 06 (permisos)
---Las funciones escalares se llaman con el esquema: dbo.nombre_funcion(...)
 
 USE HospitalDB;
 GO
@@ -102,9 +100,8 @@ GRANT EXECUTE ON fn_DoctorDisponible TO rol_paciente, rol_recepcionista;
 GRANT SELECT ON fn_AgendaDoctor TO rol_doctor, rol_recepcionista;
 GO
 
-/* =========================================================
-EJEMPLOS DE USO
-========================================================= */
+--EJEMPLOS DEL USO DE FUNCIONES
+
 
 --Edad de la paciente 1
 SELECT dbo.fn_EdadPaciente(1);
