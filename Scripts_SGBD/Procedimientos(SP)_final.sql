@@ -698,3 +698,29 @@ dbo.fn_SubtotalMedicamentos(@id_ticket) AS subtotal_medicamentos,
 dbo.fn_TotalTicket(@id_ticket) AS total_a_pagar;
 END
 GO
+
+--Marca como No acudio las citas pagadas cuyo dia ya paso (lo corre el sistema)
+CREATE PROCEDURE sp_ActualizarNoAcudio
+AS
+BEGIN
+SET NOCOUNT ON;
+DECLARE @citas INT;
+BEGIN TRY
+BEGIN TRANSACTION;
+UPDATE CITA
+SET estatus = 'No acudio'
+WHERE CITA.estatus = 'Pagada pendiente por atender'
+AND CITA.fecha_cita < CAST(GETDATE() AS DATE);
+SET @citas = @@ROWCOUNT;
+COMMIT TRANSACTION;
+SELECT @citas AS citas_no_acudio;
+END TRY
+BEGIN CATCH
+IF @@TRANCOUNT > 0
+ROLLBACK TRANSACTION;
+DECLARE @error VARCHAR(4000);
+SET @error = ERROR_MESSAGE();
+RAISERROR(@error, 16, 1);
+END CATCH
+END
+GO
