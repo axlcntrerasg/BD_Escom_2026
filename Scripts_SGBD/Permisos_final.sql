@@ -130,6 +130,7 @@ GRANT EXECUTE ON sp_AgendarCita TO rol_recepcionista;
 GRANT EXECUTE ON sp_PagarCita TO rol_recepcionista;
 GRANT EXECUTE ON sp_ResolverCancelacion TO rol_recepcionista;
 GRANT EXECUTE ON sp_CancelarFaltaPago TO rol_recepcionista;
+GRANT EXECUTE ON sp_ActualizarNoAcudio TO rol_recepcionista;
 GRANT EXECUTE ON sp_MarcarNoAcudio TO rol_recepcionista;
 GRANT EXECUTE ON sp_CrearTicket TO rol_recepcionista;
 GRANT EXECUTE ON sp_AgregarServicioTicket TO rol_recepcionista;
