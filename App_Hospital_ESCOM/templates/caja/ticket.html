@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Ticket {{ t.id_ticket }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+<h1>Ticket {{ t.id_ticket }} · Hospital ESCOM</h1>
+<p>{{ t.fecha|fecha_hora }} · Cliente: {{ t.cliente }} · Cobro: {{ t.cobro }} · {{ t.metodo_pago }}</p>
+<table>
+<tr><th>Tipo</th><th>Concepto</th><th class="numero">Cantidad</th><th class="numero">Precio</th><th class="numero">Subtotal</th></tr>
+{% for d in detalle %}
+<tr><td>{{ d.tipo }}</td><td>{{ d.concepto }}</td><td class="numero">{{ d.cantidad }}</td><td class="numero">{{ d.precio_unitario|dinero }}</td><td class="numero">{{ d.subtotal|dinero }}</td></tr>
+{% else %}
+<tr><td colspan="5" class="vacio">Agrega servicios o medicamentos al ticket.</td></tr>
+{% endfor %}
+<tr><th colspan="4" class="numero">Subtotal servicios</th><th class="numero">{{ totales.subtotal_servicios|dinero }}</th></tr>
+<tr><th colspan="4" class="numero">Subtotal medicamentos</th><th class="numero">{{ totales.subtotal_medicamentos|dinero }}</th></tr>
+<tr><th colspan="4" class="numero">Total a pagar</th><th class="numero">{{ totales.total_a_pagar|dinero }}</th></tr>
+</table>
+<p class="nota">El total se emite con sp_EmitirTicket (usa las funciones fn_SubtotalServicios, fn_SubtotalMedicamentos y fn_TotalTicket).</p>
+</div>
+
+{% if session.num_empleado %}
+<div class="tarjeta no-imprimir">
+<form method="post" class="filtros">
+<input type="hidden" name="accion" value="servicio">
+<label>Servicio
+<select name="id_servicio">
+{% for s in servicios %}<option value="{{ s.id_servicio }}">{{ s.nombre }} ({{ s.precio|dinero }})</option>{% endfor %}
+</select>
+</label>
+<label>Cantidad<input name="cantidad" type="number" min="1" value="1" required></label>
+<button type="submit">Agregar servicio</button>
+</form>
+<form method="post" class="filtros">
+<input type="hidden" name="accion" value="medicamento">
+<label>Medicamento
+<select name="id_medicamento">
+{% for m in medicamentos %}<option value="{{ m.id_medicamento }}">{{ m.nombre }} {{ m.presentacion }} ({{ m.precio|dinero }}, quedan {{ m.stock }})</option>{% endfor %}
+</select>
+</label>
+<label>Cantidad<input name="cantidad" type="number" min="1" value="1" required></label>
+<button type="submit">Agregar medicamento</button>
+</form>
+{% if vendidos %}
+<form method="post" class="filtros" onsubmit="return confirm('¿Devolver el medicamento? Las piezas regresan al inventario.');">
+<input type="hidden" name="accion" value="devolver">
+<label>Devolver medicamento
+<select name="id_medicamento">
+{% for v in vendidos %}<option value="{{ v.id_medicamento }}">{{ v.nombre }} {{ v.presentacion }}</option>{% endfor %}
+</select>
+</label>
+<button class="secundario" type="submit">Devolver</button>
+</form>
+{% endif %}
+</div>
+{% endif %}
+<p class="no-imprimir"><button onclick="window.print()">Imprimir ticket</button>
+<a class="boton secundario" href="{{ url_for('tickets') }}">Volver</a></p>
+{% endblock %}

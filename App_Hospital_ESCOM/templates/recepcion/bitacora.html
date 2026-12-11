@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Bitacora{% endblock %}
+{% block contenido %}
+<h1>Bitacora de las citas</h1>
+<form class="filtros" method="get">
+<label>Folio de la cita<input name="folio" type="number" min="1" value="{{ folio }}"></label>
+<button type="submit">Buscar</button>
+<a class="boton secundario" href="{{ url_for('bitacora') }}">Todos</a>
+</form>
+<p class="nota">La bitacora la llenan los triggers; solo se consulta, no se modifica ni se borra.</p>
+<table>
+<tr><th>Id</th><th>Fecha</th><th>Realizado por</th><th>Maquina</th><th>Folio</th><th>Paciente</th><th>Doctor</th><th>Cita</th><th>Estatus anterior</th><th>Estatus nuevo</th><th>Receta</th><th>Politica</th><th class="numero">Devuelto</th></tr>
+{% for m in movimientos %}
+<tr>
+<td>{{ m.id_historial }}</td>
+<td>{{ m.fecha_mov|fecha_hora }}</td>
+<td>{{ m.realizado_por }}</td>
+<td>{{ m.maquina_ip or '' }}</td>
+<td>{{ m.folio_cita }}</td>
+<td>{{ m.paciente }}</td>
+<td>{{ m.doctor }}</td>
+<td>{{ m.fecha_cita|fecha }} {{ m.hora_cita|hora }}</td>
+<td>{{ m.estatus_anterior or '' }}</td>
+<td>{{ m.estatus_cita }}</td>
+<td>{{ m.folio_receta or '' }}</td>
+<td>{{ m.politica_cancela or '' }}</td>
+<td class="numero">{{ m.monto_devuelto|dinero if m.monto_devuelto is not none else '' }}</td>
+</tr>
+{% else %}
+<tr><td colspan="13" class="vacio">Sin movimientos.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

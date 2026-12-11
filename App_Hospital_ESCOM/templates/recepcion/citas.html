@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estatus as etiqueta %}
+{% block titulo %}Citas{% endblock %}
+{% block contenido %}
+<h1>Citas del hospital</h1>
+<form class="filtros" method="get">
+<label>Fecha<input type="date" name="fecha" value="{{ fecha }}"></label>
+<label>Estatus
+<select name="estatus">
+<option value="">Todos</option>
+{% for e in estatus_lista %}<option {% if estatus == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+</select>
+</label>
+<label>Paciente<input name="paciente" value="{{ paciente }}"></label>
+<button type="submit">Filtrar</button>
+<a class="boton secundario" href="{{ url_for('citas_recepcion') }}">Limpiar</a>
+{% if session.rol == 'Recepcionista' %}<a class="boton" href="{{ url_for('registro') }}">+ Registrar paciente</a>{% endif %}
+</form>
+<table>
+<tr><th>Folio</th><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Doctor</th><th>Especialidad</th><th>Consultorio</th><th class="numero">Costo</th><th>Pagada</th><th>Estatus</th><th></th></tr>
+{% for c in citas %}
+<tr>
+<td>{{ c.folio_cita }}</td>
+<td>{{ c.fecha_cita|fecha }}</td>
+<td>{{ c.hora_cita|hora }}</td>
+<td>{{ c.paciente }}</td>
+<td>{{ c.doctor }}</td>
+<td>{{ c.especialidad }}</td>
+<td>{{ c.consultorio }}</td>
+<td class="numero">{{ c.costo|dinero }}</td>
+<td>{{ c.pagada }}{% if c.metodo_pago %} <span class="nota">({{ c.metodo_pago }})</span>{% endif %}
+{% if c.monto_devuelto %}<div class="nota">Devuelto: {{ c.monto_devuelto|dinero }}</div>{% endif %}</td>
+<td>{{ etiqueta(c.estatus) }}</td>
+<td class="acciones">
+<a class="boton chico secundario" href="{{ url_for('bitacora', folio=c.folio_cita) }}">Bitacora</a>
+{% if session.rol == 'Recepcionista' and c.estatus == 'Pagada pendiente por atender' and c.fecha_cita < hoy %}
+<form method="post" action="{{ url_for('marcar_no_acudio', folio=c.folio_cita) }}" onsubmit="return confirm('¿Marcar que el paciente no acudio?');">
+<button class="chico peligro" type="submit">No acudio</button>
+</form>
+{% endif %}
+</td>
+</tr>
+{% else %}
+<tr><td colspan="11" class="vacio">No hay citas con esos filtros.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}

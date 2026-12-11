@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estatus as etiqueta %}
+{% block titulo %}Historial de citas{% endblock %}
+{% block contenido %}
+<h1>Historial de mis citas</h1>
+<form class="filtros" method="get">
+<label>Estatus
+<select name="estatus">
+<option value="">Todas las terminadas</option>
+{% for e in estatus_lista %}<option {% if estatus == e %}selected{% endif %}>{{ e }}</option>{% endfor %}
+</select>
+</label>
+<button type="submit">Filtrar</button>
+<a class="boton secundario" href="{{ url_for('historial_doctor') }}">Limpiar</a>
+</form>
+<p class="nota">Citas que ya terminaron (vista V_HISTORIAL_CITAS_DOCTOR).</p>
+<table>
+<tr><th>Folio</th><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Estatus</th><th>Diagnostico</th><th></th></tr>
+{% for c in citas %}
+<tr>
+<td>{{ c.folio_cita }}</td>
+<td>{{ c.fecha_cita|fecha }}</td>
+<td>{{ c.hora_cita|hora }}</td>
+<td>{{ c.paciente }}</td>
+<td>{{ etiqueta(c.estatus) }}</td>
+<td>{{ c.diagnostico or '' }}</td>
+<td class="acciones">
+{% if c.folio_receta %}<a class="boton chico secundario" href="{{ url_for('ver_receta', folio_receta=c.folio_receta) }}">Receta</a>{% endif %}
+<a class="boton chico secundario" href="{{ url_for('historial_citas', id_paciente=c.id_paciente) }}">Bitacora del paciente</a>
+</td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="vacio">Aun no tienes citas terminadas.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
