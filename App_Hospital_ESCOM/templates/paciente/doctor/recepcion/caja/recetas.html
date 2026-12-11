@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Recetas{% endblock %}
+{% block contenido %}
+<h1>Recetas para surtir</h1>
+<form class="filtros" method="get">
+<label>Folio de receta<input name="folio" type="number" min="1" value="{{ folio }}"></label>
+<label>o paciente<input name="paciente" value="{{ paciente }}"></label>
+<button type="submit">Buscar</button>
+</form>
+<table>
+<tr><th>Receta</th><th>Fecha</th><th>Paciente</th><th>Medicamento</th><th>Dosis</th><th>Duracion</th><th></th></tr>
+{% for m in medicamentos %}
+<tr>
+<td>{{ m.folio_receta }}</td>
+<td>{{ m.fecha|fecha }}</td>
+<td>{{ m.paciente }}</td>
+<td>{{ m.medicamento }}</td>
+<td>{{ m.dosis }}</td>
+<td>{{ m.duracion }}</td>
+<td><a class="boton chico secundario" href="{{ url_for('ver_receta', folio_receta=m.folio_receta) }}">Ver receta</a></td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="vacio">Escribe el folio de la receta o el nombre del paciente.</td></tr>
+{% endfor %}
+</table>
+<p class="nota">Para vender, crea un ticket en Ventas y agrega los medicamentos. No es obligatorio surtir lo recetado.</p>
+{% endblock %}
