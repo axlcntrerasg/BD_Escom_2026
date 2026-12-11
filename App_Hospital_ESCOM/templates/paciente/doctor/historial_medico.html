@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Historial medico{% endblock %}
+{% block contenido %}
+<h1>Historial medico de {{ paciente.paciente }}</h1>
+<p><strong>Edad:</strong> {{ paciente.edad }} anos · <strong>Tipo de sangre:</strong> {{ paciente.tipo_sangre or '' }}</p>
+<table>
+<tr><th>Fecha</th><th>Edad</th><th>Peso</th><th>Estatura</th><th>Presion</th><th>Temp.</th><th>Alergias</th><th>Padecimientos</th><th>Observaciones</th></tr>
+{% for h in historial %}
+<tr>
+<td>{{ h.fecha|fecha }}</td>
+<td>{{ h.edad }}</td>
+<td>{{ h.peso or '' }}</td>
+<td>{{ h.estatura or '' }}</td>
+<td>{{ h.presion or '' }}</td>
+<td>{{ h.temperatura or '' }}</td>
+<td>{{ h.alergias or '' }}</td>
+<td>{{ h.padecimientos_previos or '' }}</td>
+<td>{{ h.observaciones or '' }}</td>
+</tr>
+{% else %}
+<tr><td colspan="9" class="vacio">Sin registros.</td></tr>
+{% endfor %}
+</table>
+<p><a class="boton secundario" href="{{ url_for('citas_doctor') }}">Volver</a></p>
+{% endblock %}
