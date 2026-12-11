@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}Mis datos{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta">
+<h1>Mis datos</h1>
+<dl class="datos">
+<dt>Numero de paciente</dt><dd>{{ p.id_paciente }}</dd>
+<dt>Nombre</dt><dd>{{ p.paciente }}</dd>
+<dt>Usuario</dt><dd>{{ p.username }}</dd>
+<dt>CURP</dt><dd>{{ p.curp }}</dd>
+<dt>Fecha de nacimiento</dt><dd>{{ p.fecha_nacimiento|fecha }}</dd>
+<dt>Edad</dt><dd>{{ p.edad }} anos</dd>
+<dt>Sexo</dt><dd>{{ p.sexo }}</dd>
+<dt>Tipo de sangre</dt><dd>{{ p.tipo_sangre or '' }}</dd>
+<dt>Telefono</dt><dd>{{ p.telefono }}</dd>
+<dt>Correo</dt><dd>{{ p.correo }}</dd>
+</dl>
+</div>
+{% endblock %}
