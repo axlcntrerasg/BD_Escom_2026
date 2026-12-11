@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block titulo %}Especialidades{% endblock %}
+{% block contenido %}
+<h1>Especialidades</h1>
+<table>
+<tr><th>Especialidad</th><th class="numero">Costo de consulta</th><th class="numero">Doctores</th></tr>
+{% for e in especialidades %}
+<tr><td>{{ e.especialidad }}</td><td class="numero">{{ e.costo_consulta|dinero }}</td><td class="numero">{{ e.doctores_activos }}</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
