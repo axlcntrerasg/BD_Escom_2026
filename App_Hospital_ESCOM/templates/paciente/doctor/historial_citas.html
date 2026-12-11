@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "_macros.html" import estatus as etiqueta %}
+{% block titulo %}Bitacora del paciente{% endblock %}
+{% block contenido %}
+<h1>Historial de las citas del paciente (bitacora)</h1>
+<form class="filtros" method="get">
+<label>Id del paciente<input name="id_paciente" type="number" min="1" value="{{ id_paciente if not nombre else '' }}"></label>
+<label>o nombre (con o sin acentos)<input name="nombre" value="{{ nombre }}"></label>
+<button type="submit">Buscar</button>
+</form>
+<p class="nota">Cada vez que una cita cambia de estatus (se agenda, se paga, se cancela, se atiende...), un trigger guarda un registro en la bitacora. Aqui se consulta con sp_HistorialCitasPaciente.</p>
+
+{% if opciones %}
+<div class="tarjeta">
+<h2 style="margin-top:0">Hay varios pacientes con ese nombre, elige uno</h2>
+<table>
+<tr><th>Id</th><th>Paciente</th><th></th></tr>
+{% for o in opciones %}
+<tr><td>{{ o.id_paciente }}</td><td>{{ o.paciente }}</td>
+<td><a class="boton chico secundario" href="{{ url_for('historial_citas', id_paciente=o.id_paciente) }}">Ver bitacora</a></td></tr>
+{% endfor %}
+</table>
+</div>
+{% endif %}
+
+{% if paciente %}
+<div class="tarjeta">
+<dl class="datos">
+<dt>Id del paciente</dt><dd>{{ paciente.id_paciente }}</dd>
+<dt>Nombre completo</dt><dd><strong>{{ paciente.paciente }}</strong></dd>
+<dt>Edad</dt><dd>{{ paciente.edad }} anos</dd>
+<dt>Tipo de sangre</dt><dd>{{ paciente.tipo_sangre or '' }}</dd>
+</dl>
+</div>
+
+<p class="nota">
+{% if todos %}
+Mostrando los {{ total }} movimientos de la bitacora.
+<a href="{{ url_for('historial_citas', id_paciente=paciente.id_paciente) }}">Ver solo el estatus actual de cada cita</a>
+{% else %}
+Mostrando el estatus actual de cada cita ({{ movimientos|length }} citas, {{ total }} movimientos en la bitacora).
+<a href="{{ url_for('historial_citas', id_paciente=paciente.id_paciente, todos=1) }}">Ver todos los movimientos</a>
+{% endif %}
+</p>
+<table>
+<tr><th>Id bitacora</th><th>Fecha movimiento</th><th>Folio cita</th><th>Fecha cita</th><th>Estatus</th><th>Doctor</th><th>Especialidad</th><th class="numero">Costo</th><th>Paciente</th><th>Diagnostico</th></tr>
+{% for m in movimientos %}
+<tr>
+<td>{{ m.id_bitacora }}</td>
+<td>{{ m.fecha_mov|fecha_hora }}</td>
+<td>{{ m.folio_cita }}</td>
+<td>{{ m.fecha_cita|fecha }}</td>
+<td>{{ etiqueta(m.estatus_cita) }}</td>
+<td>{{ m.doctor }}</td>
+<td>{{ m.especialidad }}</td>
+<td class="numero">{{ m.costo|dinero }}</td>
+<td>{{ m.paciente }}</td>
+<td>{{ m.diagnostico or '' }}</td>
+</tr>
+{% else %}
+<tr><td colspan="10" class="vacio">Este paciente no tiene movimientos.</td></tr>
+{% endfor %}
+</table>
+{% elif not opciones %}
+<p class="vacio">Escribe el id o el nombre del paciente.</p>
+{% endif %}
+{% endblock %}
