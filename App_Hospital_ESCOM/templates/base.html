@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}Inicio{% endblock %} · Hospital ESCOM</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
+</head>
+<body>
+<header>
+<span class="marca">Hospital ESCOM</span>
+<nav>
+{% if session.rol == 'Paciente' %}
+<a href="{{ url_for('citas_paciente') }}">Mis citas</a>
+<a href="{{ url_for('agendar_cita') }}">Agendar cita</a>
+<a href="{{ url_for('datos_paciente') }}">Mis datos</a>
+{% elif session.rol == 'Doctor' %}
+<a href="{{ url_for('citas_doctor') }}">Mis citas</a>
+<a href="{{ url_for('historial_doctor') }}">Historial de citas</a>
+<a href="{{ url_for('citas_medico') }}">Citas atendidas</a>
+<a href="{{ url_for('recetas_medico') }}">Mis recetas</a>
+<a href="{{ url_for('historial_citas') }}">Bitacora del paciente</a>
+{% elif session.rol == 'Recepcionista' %}
+<a href="{{ url_for('citas_recepcion') }}">Citas</a>
+<a href="{{ url_for('cancelaciones') }}">Cancelaciones</a>
+<a href="{{ url_for('citas_medico') }}">Citas por medico</a>
+<a href="{{ url_for('historial_paciente') }}">Citas por paciente</a>
+<a href="{{ url_for('doctores') }}">Doctores</a>
+<a href="{{ url_for('usuarios') }}">Usuarios</a>
+<a href="{{ url_for('tickets') }}">Tickets</a>
+<a href="{{ url_for('bitacora') }}">Bitacora</a>
+{% elif session.rol == 'Farmaceutico' %}
+<a href="{{ url_for('inventario') }}">Inventario</a>
+<a href="{{ url_for('recetas_farmacia') }}">Recetas</a>
+<a href="{{ url_for('tickets') }}">Ventas</a>
+{% elif session.rol == 'Admin' %}
+<a href="{{ url_for('panel_admin') }}">Inicio</a>
+<a href="{{ url_for('usuarios') }}">Usuarios</a>
+<a href="{{ url_for('doctores') }}">Doctores</a>
+<a href="{{ url_for('citas_recepcion') }}">Citas</a>
+<a href="{{ url_for('cancelaciones') }}">Cancelaciones</a>
+<a href="{{ url_for('recetas_medico') }}">Recetas</a>
+<a href="{{ url_for('historial_citas') }}">Historial</a>
+<a href="{{ url_for('tickets') }}">Tickets</a>
+<a href="{{ url_for('inventario') }}">Inventario</a>
+<a href="{{ url_for('bitacora') }}">Bitacora</a>
+{% else %}
+<a href="{{ url_for('login') }}">Iniciar sesion</a>
+<a href="{{ url_for('registro') }}">Registrarme</a>
+<a href="{{ url_for('especialidades') }}">Especialidades</a>
+{% endif %}
+</nav>
+{% if session.usuario %}
+<span class="usuario">{{ session.nombre }} ({{ session.rol }}) <a href="{{ url_for('logout') }}">Salir</a></span>
+{% endif %}
+</header>
+<main>
+{% for categoria, texto in get_flashed_messages(with_categories=true) %}
+<div class="mensaje {{ categoria }}">{{ texto }}</div>
+{% endfor %}
+{% block contenido %}{% endblock %}
+</main>
+</body>
+</html>
