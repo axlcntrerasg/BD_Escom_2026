@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}Comprobante de cita{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+<h1>Comprobante de cita</h1>
+<dl class="datos">
+<dt>Folio de cita</dt><dd>{{ cita.folio_cita }}</dd>
+<dt>Paciente</dt><dd>{{ cita.paciente }}</dd>
+<dt>Fecha de la cita</dt><dd>{{ cita.fecha_cita|fecha }}</dd>
+<dt>Horario</dt><dd>{{ cita.horario|hora }}</dd>
+<dt>Consultorio</dt><dd>{{ cita.consultorio }}</dd>
+<dt>Especialidad</dt><dd>{{ cita.especialidad }}</dd>
+<dt>Doctor</dt><dd>{{ cita.doctor }}</dd>
+<dt>Costo</dt><dd>{{ cita.costo|dinero }}</dd>
+<dt>Linea de pago</dt><dd><strong>{{ cita.linea_pago }}</strong></dd>
+<dt>Pagar antes de</dt><dd>{{ cita.pagar_antes_de|fecha_hora }}</dd>
+<dt>Estatus</dt><dd>{{ estatus }}</dd>
+</dl>
+<p class="nota">{{ cita.leyenda_pago }}</p>
+<p class="nota">{{ cita.leyenda_cancelacion }}</p>
+<div class="no-imprimir">
+<button onclick="window.print()">Imprimir</button>
+{% if estatus == 'Agendada pendiente de pago' %}
+<a class="boton" href="{{ url_for('pagar_cita', folio=cita.folio_cita) }}">Pagar ahora</a>
+{% endif %}
+<a class="boton secundario" href="{{ url_for('citas_paciente') }}">Mis citas</a>
+</div>
+</div>
+{% endblock %}
