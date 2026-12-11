@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block titulo %}Inventario{% endblock %}
+{% block contenido %}
+<h1>Inventario de medicamentos</h1>
+{% if bajo_minimo %}
+<div class="mensaje error">Medicamentos con menos de 20 piezas:
+{% for m in bajo_minimo %}{{ m.nombre }} {{ m.presentacion }} ({{ m.stock }}){% if not loop.last %}, {% endif %}{% endfor %}</div>
+{% endif %}
+{% if session.rol == 'Farmaceutico' %}
+<div class="tarjeta">
+<form method="post" class="filtros">
+<label>Surtir medicamento
+<select name="id_medicamento">
+{% for m in medicamentos %}<option value="{{ m.id_medicamento }}">{{ m.nombre }} {{ m.presentacion }}</option>{% endfor %}
+</select>
+</label>
+<label>Piezas<input name="cantidad" type="number" min="1" value="10" required></label>
+<button type="submit">Surtir</button>
+</form>
+</div>
+{% endif %}
+<table>
+<tr><th>ID</th><th>Medicamento</th><th>Presentacion</th><th class="numero">Precio</th><th class="numero">Stock</th><th class="numero">Vendidas</th><th>Estado</th></tr>
+{% for m in medicamentos %}
+<tr>
+<td>{{ m.id_medicamento }}</td>
+<td>{{ m.nombre }}</td>
+<td>{{ m.presentacion }}</td>
+<td class="numero">{{ m.precio|dinero }}</td>
+<td class="numero">{{ m.stock }}</td>
+<td class="numero">{{ m.piezas_vendidas }}</td>
+<td><span class="estatus {{ 'cancelada' if m.estado_stock == 'Agotado' else ('pendiente' if m.estado_stock == 'Stock bajo' else 'atendida') }}">{{ m.estado_stock }}</span></td>
+</tr>
+{% else %}
+<tr><td colspan="7" class="vacio">Sin medicamentos.</td></tr>
+{% endfor %}
+</table>
+{% endblock %}
