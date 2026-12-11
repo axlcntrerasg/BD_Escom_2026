@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block titulo %}Ticket de cita{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta">
+<h1>Ticket de la cita</h1>
+<dl class="datos">
+<dt>Ticket</dt><dd>{{ ticket.folio_ticket }}</dd>
+<dt>Fecha de pago</dt><dd>{{ ticket.fecha|fecha_hora }}</dd>
+<dt>Folio de la cita</dt><dd>{{ ticket.folio_cita }}</dd>
+<dt>Paciente</dt><dd>{{ ticket.paciente }}</dd>
+<dt>Doctor</dt><dd>{{ ticket.doctor }}</dd>
+<dt>Especialidad</dt><dd>{{ ticket.especialidad }}</dd>
+<dt>Consultorio</dt><dd>{{ ticket.consultorio }}</dd>
+<dt>Cita</dt><dd>{{ ticket.fecha_cita|fecha }} {{ ticket.hora_cita|hora }}</dd>
+<dt>Metodo de pago</dt><dd>{{ ticket.metodo_pago }}</dd>
+<dt>Subtotal</dt><dd>{{ ticket.subtotal|dinero }}</dd>
+<dt>Devuelto</dt><dd>{{ ticket.monto_devuelto|dinero }}</dd>
+<dt>Total</dt><dd><strong>{{ ticket.total|dinero }}</strong></dd>
+</dl>
+<div class="no-imprimir">
+<button onclick="window.print()">Imprimir</button>
+<a class="boton secundario" href="{{ url_for('citas_paciente') }}">Mis citas</a>
+</div>
+</div>
+{% endblock %}
