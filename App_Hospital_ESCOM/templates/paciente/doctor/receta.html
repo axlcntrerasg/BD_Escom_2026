@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block titulo %}Receta {{ r.folio_receta }}{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+<h1>Receta medica · Hospital ESCOM</h1>
+<dl class="datos">
+<dt>Num. receta</dt><dd>{{ r.folio_receta }}</dd>
+<dt>Fecha</dt><dd>{{ r.fecha|fecha_hora }}</dd>
+<dt>Paciente</dt><dd>{{ r.paciente }}</dd>
+<dt>Edad</dt><dd>{{ r.edad }} anos</dd>
+<dt>Medico</dt><dd>{{ r.doctor }}</dd>
+<dt>Cedula profesional</dt><dd>{{ r.cedula_profesional }}</dd>
+<dt>Especialidad</dt><dd>{{ r.especialidad }}</dd>
+<dt>Diagnostico</dt><dd>{{ r.diagnostico }}</dd>
+<dt>Tratamiento</dt><dd>{{ r.tratamiento }}</dd>
+<dt>Observaciones</dt><dd>{{ r.observaciones or '' }}</dd>
+</dl>
+<h2>Medicamentos</h2>
+<table>
+<tr><th>Medicamento</th><th>Dosis</th><th>Duracion</th></tr>
+{% for m in medicamentos %}
+<tr><td>{{ m.medicamento }}</td><td>{{ m.dosis }}</td><td>{{ m.duracion }}</td></tr>
+{% else %}
+<tr><td colspan="3" class="vacio">Sin medicamentos.</td></tr>
+{% endfor %}
+</table>
+<p class="no-imprimir"><button onclick="window.print()">Imprimir</button>
+<a class="boton secundario" href="{{ url_for('inicio') }}">Volver</a></p>
+</div>
+{% endblock %}
