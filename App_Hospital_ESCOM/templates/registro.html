@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block titulo %}Registro de paciente{% endblock %}
+{% block contenido %}
+<div class="tarjeta">
+<h1>Registro de paciente</h1>
+<form method="post" class="formulario">
+<div class="fila">
+<label>Nombre(s)<input name="nombre" required value="{{ request.form.nombre }}"></label>
+<label>Apellido paterno<input name="ap_paterno" required value="{{ request.form.ap_paterno }}"></label>
+<label>Apellido materno<input name="ap_materno" value="{{ request.form.ap_materno }}"></label>
+</div>
+<div class="fila">
+<label>CURP<input name="curp" required minlength="18" maxlength="18" value="{{ request.form.curp }}"></label>
+<label>Fecha de nacimiento<input name="fecha_nacimiento" type="date" required value="{{ request.form.fecha_nacimiento }}"></label>
+<label>Sexo
+<select name="sexo"><option value="F">Femenino</option><option value="M">Masculino</option></select>
+</label>
+<label>Tipo de sangre
+<select name="tipo_sangre">
+{% for t in ['A+','A-','B+','B-','AB+','AB-','O+','O-'] %}<option>{{ t }}</option>{% endfor %}
+</select>
+</label>
+</div>
+<div class="fila">
+<label>Telefono (10 digitos)<input name="telefono" required pattern="[0-9]{10}" value="{{ request.form.telefono }}"></label>
+<label>Correo<input name="correo" type="email" required value="{{ request.form.correo }}"></label>
+</div>
+<div class="fila">
+<label>Usuario<input name="usuario" required value="{{ request.form.usuario }}"></label>
+<label>Contrasena (minimo 8)<input name="contrasena" type="password" required minlength="8"></label>
+</div>
+<div><button type="submit">Crear cuenta</button>
+<a class="boton secundario" href="{{ url_for('inicio') }}">Cancelar</a></div>
+</form>
+</div>
+{% endblock %}
