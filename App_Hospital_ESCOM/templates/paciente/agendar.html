@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block titulo %}Agendar cita{% endblock %}
+{% block contenido %}
+<h1>Agendar cita</h1>
+<div class="tarjeta">
+<form method="get" class="filtros">
+<label>1. Especialidad
+<select name="especialidad" onchange="this.form.submit()" required>
+<option value="">Elige una especialidad</option>
+{% for e in especialidades %}
+<option value="{{ e.id_especialidad }}" {% if e.id_especialidad == id_especialidad %}selected{% endif %}>{{ e.especialidad }} ({{ e.costo_consulta|dinero }})</option>
+{% endfor %}
+</select>
+</label>
+{% if doctores %}
+<label>2. Doctor
+<select name="doctor" onchange="this.form.submit()">
+<option value="">Elige un doctor</option>
+{% for d in doctores %}
+<option value="{{ d.num_empleado }}" {% if d.num_empleado == num_doctor %}selected{% endif %}>{{ d.doctor }} ({{ d.hora_entrada|hora }} a {{ d.hora_salida|hora }})</option>
+{% endfor %}
+</select>
+</label>
+{% endif %}
+{% if doctor %}
+<label>3. Fecha
+<input type="date" name="fecha" value="{{ fecha }}" min="{{ fecha_min }}" max="{{ fecha_max }}" onchange="this.form.submit()">
+</label>
+{% endif %}
+</form>
+<p class="nota">Las citas se agendan con al menos 48 horas y como maximo 3 meses de anticipacion.</p>
+</div>
+
+{% if doctor and fecha %}
+<div class="tarjeta">
+<h2>4. Horarios disponibles el {{ fecha }} con {{ doctor.doctor }} (consultorio {{ doctor.consultorio }})</h2>
+{% if disponibles %}
+<form method="post" class="formulario">
+<input type="hidden" name="especialidad" value="{{ id_especialidad }}">
+<input type="hidden" name="doctor" value="{{ doctor.num_empleado }}">
+<input type="hidden" name="fecha" value="{{ fecha }}">
+<div class="horarios">
+{% for h in disponibles %}
+<label><input type="radio" name="hora" value="{{ h }}" required> {{ h }}</label>
+{% endfor %}
+</div>
+<div><button type="submit">Agendar cita de {{ doctor.costo_consulta|dinero }}</button></div>
+</form>
+{% else %}
+<p class="vacio">El doctor no tiene horarios libres ese dia. Prueba otra fecha.</p>
+{% endif %}
+</div>
+{% endif %}
+{% endblock %}
