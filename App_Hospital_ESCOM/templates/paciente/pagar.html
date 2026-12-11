@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Pagar cita{% endblock %}
+{% block contenido %}
+<div class="tarjeta angosta">
+<h1>Pagar cita {{ cita.folio_cita }}</h1>
+<dl class="datos">
+<dt>Especialidad</dt><dd>{{ cita.especialidad }}</dd>
+<dt>Doctor</dt><dd>{{ cita.doctor }}</dd>
+<dt>Fecha</dt><dd>{{ cita.fecha_cita|fecha }} a las {{ cita.hora_cita|hora }}</dd>
+<dt>Monto</dt><dd><strong>{{ cita.costo|dinero }}</strong></dd>
+<dt>Linea de pago</dt><dd>{{ cita.linea_pago }}</dd>
+<dt>Pagar antes de</dt><dd>{{ cita.fecha_limite_pago|fecha_hora }}</dd>
+</dl>
+<form method="post" class="formulario">
+<label>Metodo de pago
+<select name="metodo_pago">
+<option>Tarjeta</option>
+<option>Transferencia</option>
+<option>Efectivo</option>
+</select>
+</label>
+<button type="submit">Confirmar pago</button>
+</form>
+<p class="nota">El pago es simulado: en un sistema real aqui se conectaria la pasarela de pago.</p>
+</div>
+{% endblock %}
