@@ -179,3 +179,4 @@ PROBLEMAS COMUNES
 
 - Las fechas de las citas se calculan con la fecha de la computadora
   (GETDATE). Para las demostraciones se adelanta el reloj de Windows.
+
