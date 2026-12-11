@@ -1,0 +1,181 @@
+GUIA DE INSTALACION
+
+El proyecto tiene dos partes:
+  1) La base de datos HospitalDB en SQL Server (carpeta Scripts_SGBD).
+  2) La aplicacion web en Python con Flask (carpeta App_Hospital_ESCOM).
+Primero se crea la base y despues se ejecuta la aplicacion.
+
+
+PASO 1. PROGRAMAS QUE SE DEBEN INSTALAR
+
+1. SQL Server Express (el motor de la base de datos)
+   - Descarga: buscar "SQL Server Express" en microsoft.com.
+   - Elegir la instalacion "Basica".
+   - Se instala en: C:\Program Files\Microsoft SQL Server\
+   - El nombre del servidor queda como: localhost\SQLEXPRESS
+
+2. SQL Server Management Studio - SSMS (para correr los scripts)
+   - Descarga: buscar "SSMS download" en microsoft.com.
+   - Se instala en: C:\Program Files\Microsoft SQL Server Management Studio\
+
+3. ODBC Driver 17 for SQL Server (lo usa Python para conectarse)
+   - Descarga: buscar "ODBC Driver 17 for SQL Server" en microsoft.com.
+   - Elegir la version x64.
+   - Se instala en: C:\Windows\System32\ (no se abre, solo se instala).
+   - Nota: si ya existe el Driver 18 no importa, el proyecto usa el 17.
+
+4. Python 3 (version 3.10 o mas nueva)
+   - Descarga: https://www.python.org/downloads/
+   - IMPORTANTE: en la primera pantalla marcar la casilla
+     "Add python.exe to PATH" antes de dar Install.
+   - Se instala en: C:\Users\<tu usuario>\AppData\Local\Programs\Python\
+   - Para comprobar, en una terminal escribir:  python --version
+
+5. Visual Studio Code
+   - Descarga: https://code.visualstudio.com/
+   - Se instala en: C:\Users\<tu usuario>\AppData\Local\Programs\Microsoft VS Code\
+
+6. Git (opcional, solo si se descarga el proyecto con git clone)
+   - Descarga: https://git-scm.com/
+   - Se instala en: C:\Program Files\Git\
+   - Si no se instala Git, el proyecto se descarga como ZIP desde GitHub.
+
+
+PASO 2. EXTENSIONES DE VISUAL STUDIO CODE
+
+En VS Code abrir Extensiones (Ctrl + Shift + X) e instalar:
+
+  - Python      (de Microsoft)  -> permite ejecutar y elegir el interprete.
+  - Pylance     (de Microsoft)  -> se instala junto con la de Python.
+
+Opcionales:
+  - SQL Server (mssql) (de Microsoft) -> para ver la base desde VS Code.
+                                         Los scripts se pueden correr en SSMS.
+
+Las extensiones se guardan en: C:\Users\<tu usuario>\.vscode\extensions\
+
+
+PASO 3. DESCARGAR EL PROYECTO
+
+Opcion A (sin Git):
+  1. Entrar a https://github.com/axlcntrerasg/BD_Escom_2026
+  2. Boton verde "Code" -> "Download ZIP".
+  3. Descomprimir en una carpeta, por ejemplo: C:\Users\<tu usuario>\Documents\BD_Escom_2026
+
+Opcion B (con Git), en una terminal:
+  cd Documents
+  git clone https://github.com/axlcntrerasg/BD_Escom_2026.git
+
+
+PASO 4. CREAR LA BASE DE DATOS EN SSMS
+
+1. Abrir SSMS.
+2. Conectarse con:
+     Server name:     localhost\SQLEXPRESS
+     Authentication:  Windows Authentication
+   (si pide "Trust server certificate", marcar la casilla).
+3. Abrir y ejecutar (F5) los scripts de la carpeta Scripts_SGBD,
+   UNO POR UNO y EN ESTE ORDEN:
+
+     1. Estructura_final.sql         crea HospitalDB y las 19 tablas
+     2. Datos_final.sql              datos de prueba
+     3. Funciones_final.sql          11 funciones
+     4. Vistas_final.sql             20 vistas (+2 funciones)
+     5. Triggers_final.sql           12 triggers
+     6. Procedimientos(SP)_final.sql 25 procedimientos almacenados
+     7. Permisos_final.sql           logins, usuarios, roles y permisos
+
+   El orden importa: cada script usa lo que creo el anterior.
+4. Para comprobar: en el Explorador de objetos dar clic derecho en
+   "Databases" -> Refresh y debe aparecer HospitalDB.
+
+Si la base ya existia y se quiere crear de nuevo, primero borrarla:
+   clic derecho en HospitalDB -> Delete -> marcar "Close existing connections".
+
+
+PASO 5. PREPARAR LA APLICACION EN VISUAL STUDIO CODE
+
+1. En VS Code: File -> Open Folder... y abrir la carpeta App_Hospital_ESCOM.
+   Debe verse asi:
+       App_Hospital_ESCOM/
+         app.py            back end (rutas)
+         db.py             back end (conexion a SQL Server)
+         requirements.txt  librerias que necesita
+         static/           estilos (CSS)
+         templates/        paginas (HTML)
+
+2. Abrir una terminal: Terminal -> New Terminal (Ctrl + Ñ).
+
+3. Crear el entorno virtual (una carpeta "venv" con su propio Python):
+       python -m venv venv
+   Se crea en: App_Hospital_ESCOM\venv\
+
+4. Activar el entorno virtual:
+       venv\Scripts\activate
+   Al activarse aparece (venv) al inicio de la linea de la terminal.
+
+   Si sale un error de "ejecucion de scripts deshabilitada", correr una vez:
+       Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+   y volver a activar.
+
+5. Instalar las librerias (Flask y pyodbc):
+       pip install -r requirements.txt
+   Se instalan en: App_Hospital_ESCOM\venv\Lib\site-packages\
+
+6. Elegir el interprete en VS Code:
+   Ctrl + Shift + P -> "Python: Select Interpreter" -> elegir el que dice ('venv').
+
+7. Revisar la conexion en db.py (solo si el servidor tiene otro nombre):
+       "SERVER=localhost\\SQLEXPRESS;"
+   La aplicacion entra con la cuenta de Windows (Trusted_Connection),
+   por eso no lleva usuario ni contrasena de SQL Server.
+
+
+PASO 6. EJECUTAR LA APLICACION
+
+1. Con (venv) activado, en la terminal:
+       python app.py
+2. Debe aparecer:  Running on http://127.0.0.1:5000
+3. Abrir esa direccion en el navegador.
+4. Para detenerla: Ctrl + C en la terminal.
+
+Cada vez que se abra el proyecto otra vez solo se repite:
+       venv\Scripts\activate
+       python app.py
+
+
+USUARIOS DE PRUEBA (vienen en Datos_final.sql)
+
+  Rol             Usuario              Contrasena
+  Administrador   admin                Admin2026!
+  Recepcionista   mariana.ortega       Recep2026!
+  Farmaceutico    patricia.cervantes   Farma2026!
+  Doctor          dr.garcia            Doctor2026!
+  Paciente        maria.lopez          Paciente2026!
+  Paciente        jose.martinez        Paciente2026!
+
+Todos los doctores usan Doctor2026! y todos los pacientes Paciente2026!.
+Un paciente nuevo se puede registrar desde la pantalla de login.
+
+
+PROBLEMAS COMUNES
+
+- "python no se reconoce como un comando":
+    Python no se agrego al PATH. Reinstalar marcando "Add python.exe to PATH".
+
+- "Data source name not found and no default driver specified":
+    Falta instalar ODBC Driver 17 for SQL Server (paso 1.3).
+
+- "Cannot open database HospitalDB" o "Login failed":
+    No se corrieron los scripts o el servidor no se llama localhost\SQLEXPRESS.
+    Revisar el nombre en SSMS y cambiarlo en db.py.
+
+- "No module named flask" o "No module named pyodbc":
+    No esta activado el (venv) o falto: pip install -r requirements.txt
+
+- "TemplateNotFound":
+    Las carpetas templates y static deben estar junto a app.py y con esos
+    nombres exactos, con sus subcarpetas (paciente, doctor, recepcion, caja).
+
+- Las fechas de las citas se calculan con la fecha de la computadora
+  (GETDATE). Para las demostraciones se adelanta el reloj de Windows.
