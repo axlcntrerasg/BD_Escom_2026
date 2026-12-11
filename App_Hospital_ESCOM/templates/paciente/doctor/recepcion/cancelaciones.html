@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block titulo %}Cancelaciones{% endblock %}
+{% block contenido %}
+<h1>Cancelaciones</h1>
+<table>
+<tr><th>Folio cita</th><th>Cita</th><th>Paciente</th><th>Doctor</th><th>Solicito</th><th>Motivo</th><th>Fecha solicitud</th><th>Estado</th><th>Resolvio</th><th class="numero">Devolucion</th><th></th></tr>
+{% for c in cancelaciones %}
+<tr>
+<td>{{ c.folio_cita }}</td>
+<td>{{ c.fecha_cita|fecha }} {{ c.hora_cita|hora }}</td>
+<td>{{ c.paciente }}</td>
+<td>{{ c.doctor }}</td>
+<td>{{ c.solicitada_por }}<div class="nota">{{ c.solicitante }}</div></td>
+<td>{{ c.motivo or '' }}</td>
+<td>{{ c.fecha_solicitud|fecha_hora }}</td>
+<td><span class="estatus {{ 'pendiente' if c.estado == 'Pendiente' else ('atendida' if c.estado == 'Aprobada' else 'cancelada') }}">{{ c.estado }}</span></td>
+<td>{{ c.resolvio or '' }}</td>
+<td class="numero">{% if c.estado == 'Aprobada' %}{{ c.porcentaje_devolucion }}% · {{ c.monto_devuelto|dinero }}{% endif %}</td>
+<td class="acciones">
+{% if c.estado == 'Pendiente' and session.rol == 'Recepcionista' %}
+<form method="post">
+<input type="hidden" name="id_cancelacion" value="{{ c.id_cancelacion }}">
+<button class="chico" name="accion" value="aprobar" type="submit">Aprobar</button>
+<button class="chico secundario" name="accion" value="rechazar" type="submit">Rechazar</button>
+</form>
+{% endif %}
+</td>
+</tr>
+{% else %}
+<tr><td colspan="11" class="vacio">No hay cancelaciones.</td></tr>
+{% endfor %}
+</table>
+<p class="nota">Las cancelaciones que pide el doctor las aprueba o rechaza la recepcionista. Si se aprueba, al paciente se le devuelve el 100%.</p>
+{% endblock %}
