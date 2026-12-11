@@ -1,0 +1,129 @@
+/* Estilos generales del sistema del hospital */
+:root {
+  --azul: #1f5f8b;
+  --azul-claro: #e8f1f8;
+  --gris: #f4f6f8;
+  --borde: #d5dde5;
+  --texto: #1d2933;
+  --verde: #2e7d4f;
+  --rojo: #b3261e;
+  --naranja: #a65d00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--texto);
+  background: var(--gris);
+  font-size: 15px;
+}
+
+/* Barra superior */
+header {
+  background: var(--azul);
+  color: white;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 56px;
+  flex-wrap: wrap;
+}
+header .marca { font-weight: 700; font-size: 18px; }
+header nav { display: flex; gap: 4px; flex-wrap: wrap; flex: 1; }
+header nav a {
+  color: white;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+header nav a:hover { background: rgba(255, 255, 255, 0.15); }
+header .usuario { font-size: 13px; opacity: 0.9; }
+header .usuario a { color: white; margin-left: 8px; }
+
+main { max-width: 1150px; margin: 24px auto; padding: 0 16px; }
+
+h1 { font-size: 24px; margin: 0 0 16px; }
+h2 { font-size: 18px; margin: 24px 0 12px; }
+
+.tarjeta {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.angosta { max-width: 460px; margin: 40px auto; }
+
+/* Mensajes (flash) */
+.mensaje { padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; }
+.mensaje.ok { background: #e6f4ea; color: var(--verde); border: 1px solid #b7dfc3; }
+.mensaje.error { background: #fdecea; color: var(--rojo); border: 1px solid #f5c2bd; }
+
+/* Formularios */
+form.formulario { display: grid; gap: 12px; }
+.fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; }
+input, select, textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  background: white;
+}
+textarea { min-height: 70px; }
+.filtros { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; margin-bottom: 16px; }
+
+button, .boton {
+  font: inherit;
+  background: var(--azul);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+button.secundario, .boton.secundario { background: white; color: var(--azul); border: 1px solid var(--azul); }
+button.peligro { background: var(--rojo); }
+button.chico, .boton.chico { padding: 4px 10px; font-size: 13px; }
+
+/* Tablas */
+table { width: 100%; border-collapse: collapse; background: white; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+th { background: var(--azul-claro); font-size: 13px; }
+td.acciones { white-space: nowrap; }
+td.acciones form { display: inline; }
+.numero { text-align: right; }
+
+/* Etiquetas de estatus */
+.estatus { padding: 2px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+.estatus.pendiente { background: #fff3e0; color: var(--naranja); }
+.estatus.pagada { background: #e3f2fd; color: var(--azul); }
+.estatus.atendida { background: #e6f4ea; color: var(--verde); }
+.estatus.cancelada { background: #fdecea; color: var(--rojo); }
+
+.horarios { display: flex; flex-wrap: wrap; gap: 8px; }
+.horarios label { flex-direction: row; align-items: center; font-weight: 400; border: 1px solid var(--borde); padding: 6px 10px; border-radius: 6px; background: white; }
+
+.datos { display: grid; grid-template-columns: 180px 1fr; gap: 6px 16px; }
+.datos dt { font-weight: 600; }
+.datos dd { margin: 0; }
+.nota { font-size: 13px; color: #55636f; }
+.vacio { color: #55636f; padding: 16px; text-align: center; }
+
+/* Impresion de comprobantes y recetas */
+@media print {
+  header, .no-imprimir, .mensaje { display: none !important; }
+  body { background: white; }
+  .tarjeta { border: none; }
+}
+
+/* Renglones de medicamentos en la receta */
+.medicamento { display: grid; grid-template-columns: 2fr 2fr 1fr auto; gap: 8px; align-items: end; }
+.resumen { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.resumen .tarjeta { flex: 1; min-width: 160px; margin: 0; }
+.resumen .cifra { font-size: 22px; font-weight: 700; }
