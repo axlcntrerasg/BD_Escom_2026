@@ -29,8 +29,7 @@
 {% if c.estatus == 'Agendada pendiente de pago' %}<div class="nota">Pagar antes de {{ c.fecha_limite_pago|fecha_hora }}</div>{% endif %}
 {% if c.monto_devuelto %}<div class="nota">Devuelto: {{ c.monto_devuelto|dinero }}</div>{% endif %}
 </td>
-<td>{% if c.reembolso_hoy is not none %}{{ c.reembolso_hoy }}%{% endif %}</td>
-<td class="acciones">
+<td>{% if c.reembolso_hoy is not none %}{% if c.monto_pagado %}{{ c.reembolso_hoy }}%{% else %}<span class="nota">Sin pago</span>{% endif %}{% endif %}</td><td class="acciones">
 <a class="boton chico secundario" href="{{ url_for('comprobante', folio=c.folio_cita) }}">Comprobante</a>
 {% if c.estatus == 'Agendada pendiente de pago' %}
 <a class="boton chico" href="{{ url_for('pagar_cita', folio=c.folio_cita) }}">Pagar</a>
