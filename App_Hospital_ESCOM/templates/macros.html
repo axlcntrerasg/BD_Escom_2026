@@ -1,0 +1,8 @@
+{# Etiqueta de color segun el estatus de la cita #}
+{% macro estatus(valor) -%}
+{% if valor == 'Agendada pendiente de pago' %}{% set clase = 'pendiente' %}
+{% elif valor == 'Pagada pendiente por atender' %}{% set clase = 'pagada' %}
+{% elif valor == 'Atendida' %}{% set clase = 'atendida' %}
+{% else %}{% set clase = 'cancelada' %}{% endif %}
+<span class="estatus {{ clase }}">{{ valor }}</span>
+{%- endmacro %}
